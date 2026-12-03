@@ -1,143 +1,56 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+:root { color-scheme:light; --ink:#171717; --muted:#737373; --rule:#bebebe; --accent:#C1FCCB; }
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0;background:#fff;color:var(--ink);font-family:"Times New Roman","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo", "Batang",serif;-webkit-font-smoothing:antialiased}
+main {width:min(100%,540px);padding:48px 27px 58px;margin:auto}
+header {text-align:center;padding:9px 0 27px}
+.eyebrow {font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.68em;padding-left:.68em;margin:0 0 27px}
+header h1 {font-weight:400;font-size:clamp(43px,11vw,60px);line-height:1.06;letter-spacing:-1.1px;margin:0 0 17px;white-space:nowrap}
+.question {font-size:clamp(13px,3.5vw,16px);line-height:1.58;font-weight:normal;max-width:425px;margin:0 auto;word-break:normal;text-wrap:balance}
+.rule {border:0;border-top:1px solid var(--rule);margin:0}
+.section-label {color:#777;font-size:10px;letter-spacing:2.6px;text-align:center;font-family:Georgia,"Times New Roman",serif}
+.color-section {padding:25px 0 29px}
+.color-section .section-label {margin:0}
+.orb-wrap {width:min(59vw,254px);aspect-ratio:1;margin:20px auto 18px;position:relative;}
+.orb-wrap svg {width:100%;height:100%;display:block;overflow:visible}
+.orb-wrap .current-orb {filter:drop-shadow(0 2px 2px rgba(79,145,96,.08))}
+.orb-wrap .deep-current {animation:slow-drift 13s ease-in-out infinite alternate;transform-origin:160px 159px}
+.orb-wrap .sparkle {animation:glimmer 6s ease-in-out infinite alternate}
+@keyframes slow-drift {0%{transform:rotate(-3deg) scale(1)}100%{transform:rotate(4deg) scale(1.015)}}
+@keyframes glimmer {0%{opacity:.62}100%{opacity:.94}}
+@media (prefers-reduced-motion:reduce){.orb-wrap .deep-current,.orb-wrap .sparkle{animation:none}}
+.color-info {width:min(100%,365px);margin:auto;padding:0 9px}
+.color-info h2 {font-size:clamp(29px,7vw,35px);line-height:1.17;font-weight:400;margin:0 0 8px}
+.color-info p {font-size:16px;letter-spacing:.3px;margin:0;font-family:Georgia,"Times New Roman",serif}
+.profile-section {padding:28px 0 31px}
+.profile-heading {text-align:center;padding:0 0 24px}
+.profile-heading h2 {font-size:19px;letter-spacing:1.6px;line-height:1.4;font-weight:400;margin:0 0 4px}
+.profile-heading .status {color:#8b8b8b;font-size:10px;letter-spacing:1.05px;line-height:1.5;margin:0}
+.receipt-table {margin-top:0}
+.value-header,.value-row {display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+.value-header {border-top:1px solid #444;border-bottom:1px solid #444;padding:11px 7px 10px;font-size:13px;letter-spacing:.4px}
+.value-row {padding:8px 7px;font-size:15px;line-height:1.42}
+.value-row:first-of-type {padding-top:14px}
+.value-row:last-child {padding-bottom:10px}
+.value-row .ko {font-size:13px;margin-left:3px}
+.value-row span:last-child {white-space:nowrap}
+.graph-label {text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:2px;color:#777;padding-top:26px;margin:0 0 0}
+.radar-chart {margin:0 auto;max-width:390px}
+.radar-chart svg {display:block;width:100%;height:auto}
+.radar-label {font-family:Georgia,"Times New Roman",serif;font-size:13px;fill:#222}
+.radar-sub {font-family:"Noto Serif CJK KR","AppleMyungjo","Batang",serif;font-size:10px;fill:#888}
+.explain {margin:2px 2px 2px;padding:24px 4px 0;text-align:left;border-top:1px solid #c7c7c7}
+.explain h3 {font-weight:400;font-size:17px;margin:0 0 11px}
+.explain p {font-size:13px;line-height:1.9;word-break:keep-all;color:#555;margin:0}
+.description {padding:35px 4px 4px;word-break:keep-all}
+.description h2 {font-size:17px;font-weight:400;text-align:center;line-height:1.8;margin:0 0 16px}
+.description h3 {font-size:16px;font-weight:400;text-align:center;margin:0 0 28px}
+.description p {font-size:14px;line-height:2.05;letter-spacing:-.05px;text-align:justify;margin:0}
+@media (min-width:540px) {main{padding-top:62px;padding-bottom:74px}.orb-wrap{width:240px}}
+@media(max-width:390px){main{padding:37px 19px 45px}header{padding-bottom:26px}.eyebrow{margin-bottom:22px}.value-row{font-size:14px}.value-row .ko{font-size:12px}.radar-label{font-size:12px}.radar-sub{font-size:9px}.profile-heading h2{font-size:17px}.description p{font-size:13px}}
+@media print {body{background:#fff}main{max-width:410px;padding:24px}.orb-wrap .current-orb{filter:none}}
 
-body {
-    background-color: #ffffff;
-    color: #171717;
-    font-family: "Times New Roman", "Batang", serif;
-}
-
-.result-page {
-    width: 100%;
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 45px 28px 30px;
-}
-
-/* 완성도 */
-
-.completion {
-    text-align: center;
-    padding: 15px 0 40px;
-}
-
-.project-name {
-    font-size: 13px;
-    margin-bottom: 20px;
-    letter-spacing: 3px;
-}
-
-#completion-rate {
-    font-size: 92px;
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-.small-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #777777;
-    text-align: center;
-}
-
-.completion .small-label {
-    margin-top: 12px;
-}
-
-/* 구분선 */
-
-hr {
-    border: none;
-    border-top: 1px solid #b5b5b5;
-    width: 100%;
-}
-
-/* 고유 컬러 */
-
-.color-section {
-    padding: 30px 0 35px;
-}
-
-#color-circle {
-    width: 82%;
-    max-width: 330px;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    background-color: #A8B5A2;
-    margin: 25px auto 35px;
-}
-
-.color-info {
-    width: 82%;
-    max-width: 330px;
-    margin: 0 auto;
-}
-
-#color-name {
-    font-size: 29px;
-    font-weight: normal;
-    margin-bottom: 8px;
-}
-
-#color-code {
-    font-size: 16px;
-}
-
-/* 전시 설명 */
-
-.description {
-    padding: 30px 0;
-    word-break: keep-all;
-}
-
-.description h2 {
-    font-size: 17px;
-    font-weight: normal;
-    text-align: center;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.description h3 {
-    font-size: 16px;
-    font-weight: normal;
-    text-align: center;
-    margin-bottom: 24px;
-}
-
-.description p {
-    font-size: 15px;
-    line-height: 1.9;
-    text-align: justify;
-}
-
-/* 하단 문구 */
-
-footer {
-    border-top: 1px solid #dddddd;
-    padding-top: 25px;
-    font-size: 12px;
-    line-height: 1.6;
-    text-align: center;
-    color: #777777;
-}
-
-/* 작은 스마트폰 화면 */
-
-@media (max-width: 360px) {
-    .result-page {
-        padding: 35px 20px 25px;
-    }
-
-    #completion-rate {
-        font-size: 76px;
-    }
-
-    .description h2 {
-        font-size: 15px;
-    }
-}
+:root { --accent:#e5e5e5; --pigment-e8fff0:#e5e5e5;--pigment-d3ffdd:#e5e5e5;--pigment-c1fccb:#e5e5e5;--pigment-a7edbf:#e5e5e5;--pigment-91dcb2:#e5e5e5;--pigment-67bb96:#e5e5e5;--pigment-225a43:#e5e5e5;--pigment-497f5f:#e5e5e5;--pigment-659b7c:#e5e5e5;--pigment-689579:#e5e5e5;--pigment-6eae87:#e5e5e5;--pigment-3f8b63:#e5e5e5;--pigment-609d78:#e5e5e5;--pigment-74c99a:#e5e5e5;--pigment-e2ffea:#e5e5e5;--pigment-eafff2:#e5e5e5;--pigment-eaffed:#e5e5e5;--pigment-f8fff9:#e5e5e5;--pigment-fbfffc:#e5e5e5;--pigment-eafff1:#e5e5e5;}
+.radar-chart svg{overflow:visible}
+.status{min-height:1.5em}

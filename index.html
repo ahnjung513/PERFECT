@@ -1,70 +1,157 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PERFECT</title>
-
-    <link rel="stylesheet" href="style.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PERFECT — 당신의 일곱 가지 가치로 구성된 하나의 이상">
+<title>PERFECT 99% — Your Ideal Human Profile</title>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
+<main>
+  <header aria-label="결과 요약">
+    <p class="eyebrow">PERFECT</p>
+    <h1>PERFECT 99%</h1>
+    <p class="question">What is the standard for measuring a perfect human?</p>
+  </header>
+  <hr class="rule">
+  <section class="color-section" aria-label="나만의 결과 색상">
+    <p class="section-label">YOUR UNIQUE COLOR</p>
+    <div class="orb-wrap" role="img" aria-label="관람객의 고유 컬러를 표현한 액체 방울">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- One soft light from upper left, with the pigment pooled in a hemispherical drop -->
+          <radialGradient id="drop-body" cx="42%" cy="33%" r="75%" fx="35%" fy="21%">
+            <stop offset="0%" stop-color="var(--pigment-e8fff0)"/>
+            <stop offset="24%" stop-color="var(--pigment-d3ffdd)"/>
+            <stop offset="48%" stop-color="var(--pigment-c1fccb)"/>
+            <stop offset="71%" stop-color="var(--pigment-a7edbf)"/>
+            <stop offset="87%" stop-color="var(--pigment-91dcb2)"/>
+            <stop offset="100%" stop-color="var(--pigment-67bb96)"/>
+          </radialGradient>
+          <radialGradient id="lens-top" cx="46%" cy="27%" r="69%">
+            <stop offset="0%" stop-color="#fff" stop-opacity=".43"/>
+            <stop offset="39%" stop-color="#fff" stop-opacity=".07"/>
+            <stop offset="75%" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="100%" stop-color="var(--pigment-225a43)" stop-opacity=".10"/>
+          </radialGradient>
+          <radialGradient id="under-droplet" cx="50%" cy="52%" r="50%">
+            <stop offset="68%" stop-color="var(--pigment-497f5f)" stop-opacity="0"/>
+            <stop offset="90%" stop-color="var(--pigment-659b7c)" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="var(--pigment-689579)" stop-opacity=".24"/>
+          </radialGradient>
+          <linearGradient id="refracted-rim" x1=".10" y1=".10" x2=".88" y2=".90" gradientUnits="objectBoundingBox">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset="22%" stop-color="var(--pigment-f8fff9)" stop-opacity=".36"/>
+            <stop offset="55%" stop-color="var(--pigment-6eae87)" stop-opacity=".12"/>
+            <stop offset="80%" stop-color="var(--pigment-eafff2)" stop-opacity=".70"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity=".94"/>
+          </linearGradient>
+          <linearGradient id="surface-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff" stop-opacity=".72"/>
+            <stop offset="58%" stop-color="#fff" stop-opacity=".01"/>
+            <stop offset="100%" stop-color="var(--pigment-eaffed)" stop-opacity=".34"/>
+          </linearGradient>
+          <filter id="droplet-soft-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="droplet-glint-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter>
+          <clipPath id="droplet-round"><circle cx="160" cy="160" r="125"/></clipPath>
+        </defs>
+        <!-- Contact shadow follows the full circumference, so the drop rests on a surface -->
+        <circle cx="160" cy="166" r="129" fill="var(--pigment-3f8b63)" opacity=".19" filter="url(#droplet-soft-blur)"/>
+        <ellipse cx="160" cy="167" rx="125" ry="122" fill="var(--pigment-609d78)" opacity=".10" filter="url(#droplet-soft-blur)"/>
+        <g class="current-orb">
+          <circle cx="160" cy="160" r="125" fill="url(#drop-body)"/>
+          <g clip-path="url(#droplet-round)">
+            <circle cx="160" cy="160" r="125" fill="url(#lens-top)"/>
+            <g class="deep-current">
+              <path d="M63 169 C90 122 123 113 160 131 S231 132 258 105" fill="none" stroke="#ffffff" stroke-width="25" opacity=".12" filter="url(#droplet-soft-blur)"/>
+              <path d="M54 195 C103 232 158 204 190 220 S236 230 274 194" fill="none" stroke="var(--pigment-74c99a)" stroke-width="17" opacity=".11" filter="url(#droplet-soft-blur)"/>
+              <ellipse cx="161" cy="164" rx="81" ry="76" fill="var(--pigment-e2ffea)" opacity=".12" filter="url(#droplet-soft-blur)"/>
+            </g>
+            <circle cx="160" cy="160" r="125" fill="url(#under-droplet)"/>
+            <ellipse cx="112" cy="89" rx="58" ry="29" transform="rotate(-36 112 89)" fill="white" opacity=".52" filter="url(#droplet-glint-blur)"/>
+            <path d="M57 127 C68 86 103 56 143 50" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" opacity=".78" filter="url(#droplet-glint-blur)"/>
+            <path d="M75 101 C92 76 112 63 144 62" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round" opacity=".88"/>
+            <path d="M218 269 C251 250 270 222 281 195" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".60" filter="url(#droplet-glint-blur)"/>
+            <path d="M234 259 Q260 234 270 211" fill="none" stroke="var(--pigment-fbfffc)" stroke-width="3.3" stroke-linecap="round" opacity=".67"/>
+            <path d="M86 261 Q163 297 223 267" fill="none" stroke="var(--pigment-eafff1)" stroke-width="6" stroke-linecap="round" opacity=".28" filter="url(#droplet-glint-blur)"/>
+          </g>
+          <circle cx="160" cy="160" r="125" fill="none" stroke="url(#refracted-rim)" stroke-width="5" opacity=".94"/>
+          <circle cx="160" cy="160" r="116.5" fill="none" stroke="url(#surface-glass)" stroke-width="4.5" opacity=".64"/>
+          <path d="M56 168 C56 101 105 56 164 52" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".40"/>
+        </g>
+      </svg>
+    </div>
+    <div class="color-info">
+      <h2 id="color-name">Loading...</h2>
+      <p id="color-code"></p>
+    </div>
+  </section>
+  <hr class="rule">
+  <section class="profile-section" aria-labelledby="profile-title">
+    <div class="profile-heading">
+      <h2 id="profile-title">COMPLETION RATE: 99%</h2>
+      <p class="status">LOADING...</p>
+    </div>
+    <div class="receipt-table">
+      <div class="value-header"><span>DESCRIPTION</span><span>AMOUNT</span></div>
+      <div class="value-row"><span>knowledge<span class="ko">(지식)</span></span><span>—</span></div>
+<div class="value-row"><span>creative achievement<span class="ko">(창의적 성취)</span></span><span>—</span></div>
+<div class="value-row"><span>wealth<span class="ko">(부)</span></span><span>—</span></div>
+<div class="value-row"><span>beauty<span class="ko">(아름다움)</span></span><span>—</span></div>
+<div class="value-row"><span>friendship<span class="ko">(우정)</span></span><span>—</span></div>
+<div class="value-row"><span>health<span class="ko">(건강)</span></span><span>—</span></div>
+<div class="value-row"><span>pleasure<span class="ko">(즐거움)</span></span><span>—</span></div>
+    </div>
+    <p class="graph-label">SEVEN VALUES · YOUR COMPOSITION</p>
+    <figure class="radar-chart"><svg viewBox="0 0 380 368" role="img" aria-label="일곱 가지 가치의 칠각형 그래프" xmlns="http://www.w3.org/2000/svg">
+<polygon points="190.0,66.0 278.3,108.5 300.2,204.1 239.0,280.8 141.0,280.8 79.8,204.1 101.7,108.5" fill="none" stroke="#bcbcbc" stroke-width="1"/>
+<polygon points="190.0,94.2 256.3,126.2 272.6,197.9 226.8,255.4 153.2,255.4 107.4,197.9 123.7,126.2" fill="none" stroke="#bcbcbc" stroke-width="0.7"/>
+<polygon points="190.0,122.5 234.2,143.8 245.1,191.6 214.5,229.9 165.5,229.9 134.9,191.6 145.8,143.8" fill="none" stroke="#bcbcbc" stroke-width="0.7"/>
+<polygon points="190.0,150.8 212.1,161.4 217.5,185.3 202.3,204.5 177.7,204.5 162.5,185.3 167.9,161.4" fill="none" stroke="#bcbcbc" stroke-width="0.7"/>
+<line x1="190" y1="179" x2="190.0" y2="66.0" stroke="#d7d7d7" stroke-width=".7"/>
+<line x1="190" y1="179" x2="278.3" y2="108.5" stroke="#d7d7d7" stroke-width=".7"/>
+<line x1="190" y1="179" x2="300.2" y2="204.1" stroke="#d7d7d7" stroke-width=".7"/>
+<line x1="190" y1="179" x2="239.0" y2="280.8" stroke="#d7d7d7" stroke-width=".7"/>
+<line x1="190" y1="179" x2="141.0" y2="280.8" stroke="#d7d7d7" stroke-width=".7"/>
+<line x1="190" y1="179" x2="79.8" y2="204.1" stroke="#d7d7d7" stroke-width=".7"/>
+<line x1="190" y1="179" x2="101.7" y2="108.5" stroke="#d7d7d7" stroke-width=".7"/>
+<polygon id="radar-data" points="" fill="var(--accent)" fill-opacity=".44" stroke="#4d7058" stroke-width="1.8" stroke-linejoin="round"/>
 
-    <main class="result-page">
 
-        <!-- 완성도 -->
-        <section class="completion">
-            <p class="project-name">P E R F E C T</p>
-            <h1 id="completion-rate">99%</h1>
-        </section>
 
-        <hr>
 
-        <!-- 개인 고유 컬러 -->
-        <section class="color-section">
 
-            <p class="small-label">YOUR UNIQUE COLOR</p>
 
-            <div id="color-circle"></div>
 
-            <div class="color-info">
-                <h2 id="color-name">Muted Sage</h2>
-                <p id="color-code">#A8B5A2</p>
-            </div>
-
-        </section>
-
-        <hr>
-
-        <!-- 전시 설명 -->
-        <section class="description">
-
-            <h2>〈PERFECT : 이상적인 인간을 만드는 방법〉</h2>
-
-            <h3>이상적인 인간을 만드는 것은 무엇인가?</h3>
-
-            <p>
-                우리는 더 나은 사람이 되기 위해 자신의 부족한 부분을
-                채워야 한다고 생각하곤 한다. 관람객은 지식, 건강,
-                우정 등 일곱 가지 가치를 상징하는 주전자를 기울여
-                자신이 생각하는 이상적인 인간을 구성한다.
-                가치가 더해질수록 완성도는 높아지지만, 어떤 조합을
-                선택하더라도 99%를 넘지 못한다.
-                작품은 인간을 몇 가지 조건으로 나누고,
-                하나의 수치로 완벽함을 규정하려는 시도 자체에
-                질문을 던진다.
-            </p>
-
-        </section>
-
-        <footer>
-            What is the standard for measuring a perfect human?
-        </footer>
-
-    </main>
-
-    <script type="module" src="script.js?v=3"></script>
-
+<text x="190.0" y="41.4" text-anchor="middle" class="radar-label">Achievement</text>
+<text x="190.0" y="56.4" text-anchor="middle" class="radar-sub">창의적 성취</text>
+<text x="296.0" y="92.5" text-anchor="start" class="radar-label">Friendship</text>
+<text x="296.0" y="107.5" text-anchor="start" class="radar-sub">우정</text>
+<text x="322.2" y="207.2" text-anchor="start" class="radar-label">Beauty</text>
+<text x="322.2" y="222.2" text-anchor="start" class="radar-sub">아름다움</text>
+<text x="248.8" y="299.2" text-anchor="start" class="radar-label">Wealth</text>
+<text x="248.8" y="314.2" text-anchor="start" class="radar-sub">부</text>
+<text x="131.2" y="299.2" text-anchor="end" class="radar-label">Health</text>
+<text x="131.2" y="314.2" text-anchor="end" class="radar-sub">건강</text>
+<text x="57.8" y="207.2" text-anchor="end" class="radar-label">Pleasure</text>
+<text x="57.8" y="222.2" text-anchor="end" class="radar-sub">즐거움</text>
+<text x="84.0" y="92.5" text-anchor="end" class="radar-label">Knowledge</text>
+<text x="84.0" y="107.5" text-anchor="end" class="radar-sub">지식</text>
+</svg></figure>
+    <div class="explain">
+      <h3>칠각형 그래프</h3>
+      <p>각 꼭짓점은 하나의 가치를 나타냅니다. 선이 바깥쪽에 가까울수록 해당 가치가 상대적으로 더 크게 반영되었음을 의미합니다. 그래프는 가장 많이 선택한 가치를 기준으로 크기를 나타냅니다.</p>
+    </div>
+  </section>
+  <hr class="rule">
+  <section class="description" aria-label="작품 설명">
+    <h2>〈PERFECT : 이상적인 인간을 만드는 방법〉</h2>
+    <h3>이상적인 인간을 만드는 것은 무엇인가?</h3>
+    <p>우리는 더 나은 사람이 되기 위해 자신의 부족한 부분을 채워야 한다고 생각하곤 한다. 관람객은 지식, 건강, 우정 등 일곱 가지 가치를 상징하는 주전자를 기울여 자신이 생각하는 이상적인 인간을 구성한다. 가치가 더해질수록 완성도는 높아지지만, 어떤 조합을 선택하더라도 99%를 넘지 못한다. 작품은 인간을 몇 가지 조건으로 나누고, 하나의 수치로 완벽함을 규정하려는 시도 자체에 질문을 던진다.</p>
+  </section>
+</main>
+<script type="module" src="script.js?v=4"></script>
 </body>
 </html>
