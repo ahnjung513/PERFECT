@@ -54,3 +54,5 @@ header h1 {font-weight:400;font-size:clamp(43px,11vw,60px);line-height:1.06;lett
 :root { --accent:#e5e5e5; --pigment-e8fff0:#e5e5e5;--pigment-d3ffdd:#e5e5e5;--pigment-c1fccb:#e5e5e5;--pigment-a7edbf:#e5e5e5;--pigment-91dcb2:#e5e5e5;--pigment-67bb96:#e5e5e5;--pigment-225a43:#e5e5e5;--pigment-497f5f:#e5e5e5;--pigment-659b7c:#e5e5e5;--pigment-689579:#e5e5e5;--pigment-6eae87:#e5e5e5;--pigment-3f8b63:#e5e5e5;--pigment-609d78:#e5e5e5;--pigment-74c99a:#e5e5e5;--pigment-e2ffea:#e5e5e5;--pigment-eafff2:#e5e5e5;--pigment-eaffed:#e5e5e5;--pigment-f8fff9:#e5e5e5;--pigment-fbfffc:#e5e5e5;--pigment-eafff1:#e5e5e5;}
 .radar-chart svg{overflow:visible}
 .status{min-height:1.5em}
+.save-button {display:block;width:100%;margin:38px 0 0;padding:15px 0;border:1px solid #444;border-radius:0;background:#fff;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:2.6px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.save-button:disabled {opacity:.45}

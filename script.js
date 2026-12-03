@@ -123,3 +123,67 @@ async function loadResult() {
 }
 
 loadResult();
+
+// ===== 결과 페이지를 이미지로 저장 =====
+const saveButton = document.getElementById("save-image");
+
+// 캡처용 복사본의 SVG에 실제 색상과 글꼴을 직접 넣어줌
+function prepareSvgForCapture(clonedDoc) {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const originals = document.querySelectorAll("main svg, main svg *");
+    const clones = clonedDoc.querySelectorAll("main svg, main svg *");
+    clones.forEach((el, i) => {
+        for (const attr of [...el.attributes]) {
+            if (attr.value.includes("var(")) {
+                el.setAttribute(attr.name, attr.value.replace(
+                    /var\((--[\w-]+)\)/g,
+                    (_, name) => rootStyle.getPropertyValue(name).trim()
+                ));
+            }
+        }
+        if (el.tagName.toLowerCase() === "text" && originals[i]) {
+            const cs = getComputedStyle(originals[i]);
+            el.setAttribute("font-family", cs.fontFamily);
+            el.setAttribute("font-size", cs.fontSize);
+            el.setAttribute("fill", cs.fill);
+        }
+    });
+}
+
+async function savePageAsImage() {
+    const label = saveButton.textContent;
+    saveButton.disabled = true;
+    saveButton.textContent = "SAVING...";
+    try {
+        const canvas = await html2canvas(document.querySelector("main"), {
+            backgroundColor: "#ffffff",
+            scale: 2,
+            onclone: prepareSvgForCapture
+        });
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const fileName = `PERFECT_${resultId || "result"}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({ files: [file] });
+                return;
+            } catch (error) {
+                if (error.name === "AbortError") return;
+            }
+        }
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    } catch (error) {
+        console.error("이미지 저장 오류:", error);
+        alert("이미지 저장에 실패했습니다. 다시 시도해 주세요.");
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = label;
+    }
+}
+
+saveButton.addEventListener("click", savePageAsImage);
