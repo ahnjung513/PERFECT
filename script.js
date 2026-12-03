@@ -2,6 +2,7 @@
 // Firebase 모듈 불러오기
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+import { buildAnalysis } from "./analysis.js?v=1";
 
 // Firebase 프로젝트 설정
 const firebaseConfig = {
@@ -51,6 +52,7 @@ function showValues(values) {
     document.querySelectorAll(".value-row").forEach((row,i)=>{
         row.lastElementChild.textContent = values ? `${Number(values[i].toFixed(1))}%` : "—";
     });
+    showAnalysis(values);
     const polygon = document.getElementById("radar-data");
     const svg = polygon.ownerSVGElement;
     svg.querySelectorAll(".data-dot").forEach(el=>el.remove());
@@ -69,6 +71,7 @@ function showValues(values) {
         svg.insertBefore(dot,svg.querySelector("text"));
     });
 }
+
 function displayResult(result) {
     const valid = setColor(result.color);
     document.getElementById("color-name").textContent = valid ? (result.colorName || result.color) : "색상 정보 없음";
