@@ -46,7 +46,7 @@ function readValues(result) {
     if (!values.every(v => (typeof v === "number" || (typeof v === "string" && v.trim() !== "")) && Number.isFinite(Number(v)) && Number(v)>=0)) return null;
     const nums = values.map(Number);
     const total = nums.reduce((a,b)=>a+b,0);
-    return total > 0 ? nums.map(v=>v/total*100) : nums;
+    return total > 0 ? nums.map(v=>v/total*99) : nums;
 }
 function showValues(values) {
     document.querySelectorAll(".value-row").forEach((row,i)=>{
@@ -71,7 +71,21 @@ function showValues(values) {
         svg.insertBefore(dot,svg.querySelector("text"));
     });
 }
-
+// 나만의 분석 글 표시
+function showAnalysis(values) {
+    const title = document.getElementById("analysis-title");
+    const text = document.getElementById("analysis-text");
+    title.textContent = "";
+    text.replaceChildren();
+    if (!values) return;
+    const analysis = buildAnalysis(values);
+    title.textContent = analysis.title;
+    for (const paragraph of analysis.paragraphs) {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        text.appendChild(p);
+    }
+}
 function displayResult(result) {
     const valid = setColor(result.color);
     document.getElementById("color-name").textContent = valid ? (result.colorName || result.color) : "색상 정보 없음";
