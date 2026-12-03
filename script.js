@@ -155,23 +155,17 @@ async function savePageAsImage() {
     saveButton.disabled = true;
     saveButton.textContent = "SAVING...";
     try {
-        const canvas = await html2canvas(document.querySelector("main"), {
+        const target = document.querySelector("main");
+        const rect = target.getBoundingClientRect();
+        const scale = Math.min(4, Math.sqrt(16000000 / (rect.width * rect.height)));
+        const canvas = await html2canvas(target, {
             backgroundColor: "#ffffff",
-            scale: 2,
+            scale: scale,
+            logging: false,
             onclone: prepareSvgForCapture
         });
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
         const fileName = `PERFECT_${resultId || "result"}.png`;
-        const file = new File([blob], fileName, { type: "image/png" });
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-                await navigator.share({ files: [file] });
-                return;
-            } catch (error) {
-                if (error.name === "AbortError") return;
-            }
-        }
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
         link.download = fileName;
