@@ -157,7 +157,7 @@ async function savePageAsImage() {
     try {
         const target = document.querySelector("main");
         const rect = target.getBoundingClientRect();
-        const scale = Math.min(4, Math.sqrt(16000000 / (rect.width * rect.height)));
+        const scale = Math.min(6, Math.sqrt(16000000 / (rect.width * rect.height)));
         const canvas = await html2canvas(target, {
             backgroundColor: "#ffffff",
             scale: scale,
