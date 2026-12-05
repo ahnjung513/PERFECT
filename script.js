@@ -2,7 +2,7 @@
 // Firebase 모듈 불러오기
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
-import { buildAnalysis } from "./analysis.js?v=1";
+import { buildAnalysis } from "./analysis.js?v=2";
 
 // Firebase 프로젝트 설정
 const firebaseConfig = {
